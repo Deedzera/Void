@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void Admin — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/reset.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/pages/admin.css">
+</head>
+<body data-page="admin">
+
+  <div class="page-wrapper page-wrapper--app">
+    <aside id="void-sidebar" role="navigation"></aside>
+    <div class="page-main">
+      <div id="void-admin-topbar"></div>
+      <main class="page-content">
+        <div class="container-lg">
+
+          <!-- Hero -->
+          <div class="admin-page-hero">
+            <div class="admin-page-hero__glow"></div>
+            <div class="admin-page-hero__content">
+              <div>
+                <h1 class="admin-page-hero__title">Void Admin</h1>
+                <p class="admin-page-hero__description">Controlo total da plataforma — licenças, produtos, logs e notificações.</p>
+              </div>
+              <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" id="btn-notif-global">
+                  <span class="material-symbols-outlined">campaign</span>Notificação Global
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="switchTab('tab-keys')">
+                  <span class="material-symbols-outlined">add</span>Gerar Keys
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Nav -->
+          <div class="admin-tabs mb-6" role="tablist">
+            <button class="admin-tab active" onclick="switchTab('tab-overview')" data-tab="tab-overview" role="tab">
+              <span class="material-symbols-outlined">dashboard</span>Visão Geral
+            </button>
+            <button class="admin-tab" onclick="switchTab('tab-licenses')" data-tab="tab-licenses" role="tab">
+              <span class="material-symbols-outlined">vpn_key</span>Licenças
+            </button>
+            <button class="admin-tab" onclick="switchTab('tab-keys')" data-tab="tab-keys" role="tab">
+              <span class="material-symbols-outlined">generating_tokens</span>Gerador
+            </button>
+            <button class="admin-tab" onclick="switchTab('tab-products')" data-tab="tab-products" role="tab">
+              <span class="material-symbols-outlined">inventory_2</span>Produtos
+            </button>
+            <button class="admin-tab" onclick="switchTab('tab-logs')" data-tab="tab-logs" role="tab">
+              <span class="material-symbols-outlined">security</span>Logs <span id="log-badge" style="background:rgba(255,51,102,.2);color:var(--color-danger);font-size:.65rem;padding:1px 6px;border-radius:100px;margin-left:4px;">3</span>
+            </button>
+          </div>
+
+          <!-- ══════════ TAB: OVERVIEW ══════════ -->
+          <div id="tab-overview" class="tab-panel active">
+
+            <!-- KPI Strip -->
+            <div class="kpi-grid">
+              <div class="kpi-card accent-success">
+                <div class="kpi-label">Receita (Hoje)</div>
+                <div class="kpi-value">€342</div>
+                <div style="font-size:.75rem;color:var(--color-success);margin-top:4px;">↑ +18% vs ontem</div>
+              </div>
+              <div class="kpi-card accent-primary">
+                <div class="kpi-label">Utilizadores Ativos</div>
+                <div class="kpi-value">1.248</div>
+                <div style="font-size:.75rem;color:var(--color-text-dim);margin-top:4px;">Online agora</div>
+              </div>
+              <div class="kpi-card accent-primary">
+                <div class="kpi-label">Novos Registos (24h)</div>
+                <div class="kpi-value">+82</div>
+                <div style="font-size:.75rem;color:var(--color-primary);margin-top:4px;">↑ +12 vs ontem</div>
+              </div>
+              <div class="kpi-card accent-danger" id="kpi-alerts">
+                <div class="kpi-label">Alertas de Segurança</div>
+                <div class="kpi-value" id="kpi-alert-count">3</div>
+                <div style="font-size:.75rem;color:var(--color-danger);margin-top:4px;">Requerem atenção</div>
+              </div>
+            </div>
+
+            <!-- Chart + Quick Actions -->
+            <div style="display:grid;grid-template-columns:1fr 320px;gap:var(--space-6);">
+              <div class="section-card" style="margin-bottom:0;">
+                <div class="section-header">
+                  <div class="section-title">
+                    <div class="section-title-icon primary"><span class="material-symbols-outlined" style="font-size:1rem;">bar_chart</span></div>
+                    <div><h2>Registos vs Vendas — 7 dias</h2></div>
+                  </div>
+                </div>
+                <div class="chart-placeholder" id="main-chart"></div>
+                <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--color-text-dim);padding:0 2px;">
+                  <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                </div>
+              </div>
+              <div class="section-card" style="margin-bottom:0;">
+                <div class="section-header">
+                  <div class="section-title">
+                    <div class="section-title-icon primary"><span class="material-symbols-outlined" style="font-size:1rem;">bolt</span></div>
+                    <div><h2>Ações Rápidas</h2></div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+                  <button class="btn btn-secondary btn-sm" style="flex-direction:column;height:auto;padding:var(--space-4) var(--space-3);gap:4px;" onclick="switchTab('tab-keys')">
+                    <span class="material-symbols-outlined">key</span><span style="font-size:.7rem;">Gerar Keys</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" style="flex-direction:column;height:auto;padding:var(--space-4) var(--space-3);gap:4px;" onclick="switchTab('tab-logs')">
+                    <span class="material-symbols-outlined">security</span><span style="font-size:.7rem;">Ver Logs</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" style="flex-direction:column;height:auto;padding:var(--space-4) var(--space-3);gap:4px;" onclick="switchTab('tab-products')">
+                    <span class="material-symbols-outlined">inventory_2</span><span style="font-size:.7rem;">Produtos</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" style="flex-direction:column;height:auto;padding:var(--space-4) var(--space-3);gap:4px;" id="btn-notif-quick">
+                    <span class="material-symbols-outlined">campaign</span><span style="font-size:.7rem;">Notificar</span>
+                  </button>
+                </div>
+                <!-- Status -->
+                <div style="margin-top:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2);">
+                  <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-dim);margin-bottom:4px;">Estado dos Serviços</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;"><span>API Gateway</span><span class="badge-status active">●&nbsp;Online</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;"><span>Base de Dados</span><span class="badge-status active">●&nbsp;Online</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;"><span>Auth Server</span><span class="badge-status warning">●&nbsp;Carga Alta</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;"><span>Licenças API</span><span class="badge-status active">●&nbsp;Online</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════ TAB: LICENÇAS ══════════ -->
+          <div id="tab-licenses" class="tab-panel">
+            <div class="section-card">
+              <div class="section-header">
+                <div class="section-title">
+                  <div class="section-title-icon primary"><span class="material-symbols-outlined" style="font-size:1rem;">vpn_key</span></div>
+                  <div><h2>Gestão de Licenças</h2><p>Pesquisa, revoga, resetar HWID e adicionar tempo</p></div>
+                </div>
+              </div>
+
+              <!-- Filter Row -->
+              <div class="filter-row">
+                <div class="input-group">
+                  <span class="material-symbols-outlined">search</span>
+                  <input type="text" class="input" id="lic-search" placeholder="Pesquisar por Email, Key ou HWID…" oninput="filterLicenses()">
+                </div>
+                <select id="lic-status-filter" onchange="filterLicenses()" style="height:2.6rem;border-radius:var(--radius-lg);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:var(--color-text);padding:0 var(--space-3);font-size:var(--text-sm);">
+                  <option value="">Todos os Estados</option>
+                  <option value="active">Ativo</option>
+                  <option value="expired">Expirado</option>
+                  <option value="banned">Banido</option>
+                </select>
+              </div>
+
+              <div style="overflow-x:auto;">
+                <table class="data-table" id="licenses-table">
+                  <thead>
+                    <tr>
+                      <th>Chave</th>
+                      <th>Email / Dono</th>
+                      <th>HWID</th>
+                      <th>Expira em</th>
+                      <th>Estado</th>
+                      <th style="text-align:right;">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="licenses-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════ TAB: GERADOR ══════════ -->
+          <div id="tab-keys" class="tab-panel">
+            <div class="section-card">
+              <div class="section-header">
+                <div class="section-title">
+                  <div class="section-title-icon success"><span class="material-symbols-outlined" style="font-size:1rem;">generating_tokens</span></div>
+                  <div><h2>Gerador de Keys em Massa</h2><p>Gera e exporta múltiplas chaves de licença</p></div>
+                </div>
+              </div>
+              <div class="gen-form">
+                <div class="form-group">
+                  <label class="form-label">Produto</label>
+                  <select class="filter-select w-full" id="gen-product">
+                    <option value="executor">Void Executor Pro</option>
+                    <option value="sentinel">Void Sentinel V3</option>
+                    <option value="optimizer">Void Optimizer</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Duração</label>
+                  <select class="filter-select w-full" id="gen-duration">
+                    <option value="1">1 Dia</option>
+                    <option value="7">7 Dias</option>
+                    <option value="30" selected>30 Dias</option>
+                    <option value="90">90 Dias</option>
+                    <option value="lifetime">Vitalício</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Quantidade</label>
+                  <div class="input-group">
+                    <span class="material-symbols-outlined">tag</span>
+                    <input type="number" class="input" id="gen-qty" value="10" min="1" max="500">
+                  </div>
+                </div>
+                <div class="form-group" style="display:flex;align-items:flex-end;gap:var(--space-3);">
+                  <button class="btn btn-primary" style="flex:1;" onclick="generateKeys()">
+                    <span class="material-symbols-outlined">bolt</span>Gerar
+                  </button>
+                  <button class="btn btn-secondary" id="btn-export" style="display:none;" onclick="exportKeys()">
+                    <span class="material-symbols-outlined">download</span>Exportar .txt
+                  </button>
+                </div>
+              </div>
+              <div id="generated-keys-box" class="generated-keys-box"></div>
+              <div id="gen-summary" style="display:none;margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-success);display:flex;align-items:center;gap:8px;">
+                <span class="material-symbols-outlined" style="font-size:1rem;">check_circle</span>
+                <span id="gen-summary-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════ TAB: PRODUTOS ══════════ -->
+          <div id="tab-products" class="tab-panel">
+
+            <!-- Maintenance Global Toggle -->
+            <div class="section-card" style="border-color:rgba(245,158,84,0.2);">
+              <div class="section-header">
+                <div class="section-title">
+                  <div class="section-title-icon warning"><span class="material-symbols-outlined" style="font-size:1rem;">construction</span></div>
+                  <div><h2>Modo de Manutenção Global</h2><p>Ativa para bloquear todos os logins nos apps</p></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:var(--space-3);">
+                  <span style="font-size:var(--text-sm);color:var(--color-text-dim);" id="maintenance-label">Desativado</span>
+                  <label class="toggle">
+                    <input type="checkbox" id="maintenance-toggle" onchange="toggleMaintenance(this)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-header">
+                <div class="section-title">
+                  <div class="section-title-icon primary"><span class="material-symbols-outlined" style="font-size:1rem;">inventory_2</span></div>
+                  <div><h2>Produtos Cadastrados</h2><p>Versão, links e configurações de cada produto</p></div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="addProductRow()">
+                  <span class="material-symbols-outlined">add</span>Novo Produto
+                </button>
+              </div>
+              <div id="products-list">
+                <!-- Rows rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════ TAB: LOGS ══════════ -->
+          <div id="tab-logs" class="tab-panel">
+            <div class="section-card">
+              <div class="section-header">
+                <div class="section-title">
+                  <div class="section-title-icon danger"><span class="material-symbols-outlined" style="font-size:1rem;">shield</span></div>
+                  <div><h2>Logs de Atividade &amp; Segurança</h2><p>IPs suspeitos, logins, hardware e tentativas de bypass</p></div>
+                </div>
+                <div style="display:flex;gap:var(--space-2);">
+                  <select id="log-filter" onchange="filterLogs()" style="height:2.4rem;border-radius:var(--radius-lg);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:var(--color-text);padding:0 var(--space-3);font-size:var(--text-sm);">
+                    <option value="">Todos</option>
+                    <option value="danger">Crítico</option>
+                    <option value="warning">Alerta</option>
+                    <option value="info">Info</option>
+                  </select>
+                  <button class="btn btn-secondary btn-sm" onclick="clearLogs()">
+                    <span class="material-symbols-outlined">delete_sweep</span>Limpar
+                  </button>
+                </div>
+              </div>
+              <div id="logs-container"></div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ── MODAL: Global Notification ── -->
+  <div id="modal-notif" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:var(--space-6);">
+    <div style="background:var(--color-surface);border:1px solid rgba(99,102,241,0.25);border-radius:var(--radius-2xl);padding:var(--space-8);width:100%;max-width:520px;position:relative;">
+      <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6);">
+        <div style="width:2.5rem;height:2.5rem;background:rgba(99,102,241,.12);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;"><span class="material-symbols-outlined" style="color:var(--color-primary);">campaign</span></div>
+        <div>
+          <div style="font-weight:800;font-size:var(--text-lg);">Notificação Global</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-dim);">Envia uma mensagem para TODOS os utilizadores</div>
+        </div>
+        <button onclick="closeNotifModal()" style="margin-left:auto;background:none;border:none;color:var(--color-text-dim);cursor:pointer;display:flex;"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex flex-col gap-4">
+        <div class="form-group">
+          <label class="form-label">Título da Notificação</label>
+          <input type="text" class="input" id="notif-title" placeholder="Ex: Manutenção programada">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mensagem</label>
+          <textarea class="input" id="notif-msg" rows="3" placeholder="Escreve a tua mensagem…" style="resize:vertical;min-height:80px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipo</label>
+          <select class="filter-select w-full" id="notif-type">
+            <option value="info">ℹ️ Informação</option>
+            <option value="warning">⚠️ Aviso</option>
+            <option value="danger">🚨 Crítico</option>
+            <option value="success">✅ Sucesso</option>
+          </select>
+        </div>
+        <div id="notif-preview" class="notif-preview" style="display:none;"></div>
+        <div style="display:flex;gap:var(--space-3);margin-top:var(--space-2);">
+          <button class="btn btn-secondary" style="flex:1;" onclick="previewNotif()"><span class="material-symbols-outlined">visibility</span>Preview</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="sendGlobalNotif()"><span class="material-symbols-outlined">send</span>Enviar Agora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL: Add Time / Reset HWID ── -->
+  <div id="modal-action" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:var(--space-6);">
+    <div style="background:var(--color-surface);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-2xl);padding:var(--space-8);width:100%;max-width:440px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);">
+        <div style="font-weight:800;font-size:var(--text-lg);" id="modal-action-title">Ação</div>
+        <button onclick="closeActionModal()" style="background:none;border:none;color:var(--color-text-dim);cursor:pointer;"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="modal-action-body"></div>
+      <div style="display:flex;gap:var(--space-3);margin-top:var(--space-6);">
+        <button class="btn btn-secondary" style="flex:1;" onclick="closeActionModal()">Cancelar</button>
+        <button class="btn btn-primary" style="flex:1;" id="modal-action-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Modal containers -->
+  <div id="modal-container"></div>
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../../scripts/components/Toast.js"></script>
+  <script src="../../scripts/components/Modal.js"></script>
+  <script src="../../scripts/components/Sidebar.js"></script>
+  <script src="../../scripts/components/AdminTopBar.js"></script>
+  <script src="../../scripts/components/DataTable.js"></script>
+  <script src="../../scripts/app.js"></script>
+  <script src="../../scripts/pages/AdminDashboard.js"></script>
+
+</body>
+</html>

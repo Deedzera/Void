@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void | Catálogo de Produtos</title>
+  <meta name="description" content="Catálogo completo da plataforma Void. Licenças digitais, softwares proprietários para Windows e Android.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/reset.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+
+  <link rel="stylesheet" href="../styles/pages/catalogue.css">
+</head>
+<body data-page="catalogue">
+
+  <header id="void-header"></header>
+
+  <div class="page-wrapper">
+    <main>
+      <div class="container container-lg py-10">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <a href="../index.html">Início</a>
+          <span class="material-symbols-outlined sep">chevron_right</span>
+          <span style="color:var(--color-text); font-weight:600;">Catálogo</span>
+        </nav>
+
+        <!-- ── HERO ─────────────────────────────── -->
+        <div class="cat-hero">
+          <div class="cat-hero__eyebrow">
+            <span class="material-symbols-outlined" style="font-size:0.85rem;">storefront</span>
+            Loja Void
+          </div>
+          <h1 class="cat-hero__title">
+            Ferramentas de<br><span>Precisão Digital</span>
+          </h1>
+          <p class="cat-hero__sub">
+            Software proprietário para Windows &amp; Android. Escolhe o teu plano e começa em segundos.
+          </p>
+        </div>
+
+        <!-- ── TOOLBAR ───────────────────────────── -->
+        <div class="cat-toolbar">
+          <!-- Search -->
+          <div class="cat-search-wrap">
+            <span class="material-symbols-outlined">search</span>
+            <input id="search-input" class="cat-search" type="search" placeholder="Pesquisar produtos…" aria-label="Pesquisar produtos">
+          </div>
+
+          <!-- Sort -->
+          <select id="sort-select" class="cat-sort" aria-label="Ordenar por">
+            <option value="default">Ordenar: Padrão</option>
+            <option value="popular">Mais Populares</option>
+            <option value="updated">Recém Atualizados</option>
+            <option value="price-asc">Menor Preço</option>
+            <option value="price-desc">Maior Preço</option>
+            <option value="name">Nome: A–Z</option>
+          </select>
+        </div>
+
+        <!-- ── CATEGORY PILLS ────────────────────── -->
+        <div class="cat-pills" role="group" aria-label="Filtrar por categoria">
+          <button class="cat-pill active" data-filter="all">
+            <span class="material-symbols-outlined">apps</span>Todos
+          </button>
+          <button class="cat-pill" data-filter="win">
+            <span class="material-symbols-outlined">computer</span>Windows
+          </button>
+          <button class="cat-pill" data-filter="android">
+            <span class="material-symbols-outlined">smartphone</span>Android
+          </button>
+          <button class="cat-pill" data-filter="security">
+            <span class="material-symbols-outlined">shield</span>Segurança
+          </button>
+          <button class="cat-pill" data-filter="system">
+            <span class="material-symbols-outlined">memory</span>Sistema
+          </button>
+          <button class="cat-pill" data-filter="free">
+            <span class="material-symbols-outlined">redeem</span>Grátis
+          </button>
+        </div>
+
+        <!-- Results bar -->
+        <div class="cat-results-bar">
+          <p>A mostrar <strong id="result-count">0</strong> produtos</p>
+        </div>
+
+        <!-- ── PRODUCT GRID ───────────────────────── -->
+        <div id="catalogue-grid" class="cat-grid" role="list" aria-label="Catálogo de produtos"></div>
+
+      </div>
+    </main>
+    <footer id="void-footer"></footer>
+  </div>
+
+  <script src="../scripts/components/Header.js"></script>
+  <script src="../scripts/components/Footer.js"></script>
+  <script src="../scripts/components/ProductCard.js"></script>
+  <script src="../scripts/components/Checkout.js"></script>
+  <script src="../scripts/app.js"></script>
+  <script src="../scripts/pages/Catalogue.js"></script>
+</body>
+</html>

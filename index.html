@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void | Protege a Tua Vantagem</title>
+  <meta name="description" content="Void — o ecossistema de licenciamento definitivo para utilizadores avançados. Segurança de grau militar, bloqueio HWID e entrega digital instantânea.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/layout.css">
+</head>
+<body data-page="home">
+
+  <!-- ── HEADER (mounted by Header.js) ─────────────────── -->
+  <header id="void-header"></header>
+
+  <div class="page-wrapper">
+    <main>
+
+      <!-- ── HERO SECTION ──────────────────────────────── -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="flex flex-col items-center gap-8 text-center relative">
+          <div class="hero__eyebrow">
+            <span class="material-symbols-outlined" style="font-size:0.85rem;" aria-hidden="true">bolt</span>
+            Execução de Nova Geração
+          </div>
+
+          <h1 id="hero-title" class="hero__title">Void</h1>
+
+          <p class="hero__subtitle">
+            O ecossistema de licenciamento de alta tecnologia definitivo para utilizadores avançados.
+            <em>Protege a Tua Vantagem</em> com encriptação de grau militar.
+          </p>
+
+          <div class="hero__ctas">
+            <a href="Pages/catalogue.html" class="btn btn-primary btn-lg btn-glow">
+              <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+              Ver Produtos
+            </a>
+            <a href="#funcionalidades" class="btn btn-ghost btn-lg">
+              <span class="material-symbols-outlined" aria-hidden="true">info</span>
+              Saber Mais
+            </a>
+          </div>
+
+          <!-- Stats row -->
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat__value">99.9%</div>
+              <div class="hero-stat__label">Uptime</div>
+            </div>
+            
+            <div class="hero-stats__divider"></div>
+            
+            <div class="hero-stat">
+              <div class="hero-stat__value">AES-256</div>
+              <div class="hero-stat__label">Encriptação</div>
+            </div>
+            
+            <div class="hero-stats__divider"></div>
+            
+            <div class="hero-stat">
+              <div class="hero-stat__value">&lt;1s</div>
+              <div class="hero-stat__label">Entrega</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PRODUCT GRID ───────────────────────────────── -->
+      <section class="section" id="products" aria-labelledby="products-title">
+        <div class="container">
+
+          <div class="flex justify-between items-end mb-12 flex-wrap gap-4">
+            <div class="section__header" style="margin-bottom:0;">
+              <h2 id="products-title" class="section__title">O Nosso Ecossistema</h2>
+              <p class="section__sub">Ferramentas de precisão para a soberania digital.</p>
+            </div>
+            <a href="Pages/catalogue.html" class="btn btn-secondary">
+              <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+              Ver Catálogo Completo
+            </a>
+          </div>
+
+          <!-- ProductCard.js injects cards here -->
+          <div id="products-grid" class="grid grid-cols-3 gap-6"
+               role="list" aria-label="Produtos disponíveis"></div>
+
+        </div>
+      </section>
+
+      <!-- ── FEATURES SECTION ───────────────────────────── -->
+      <section class="section mobile-hidden" id="funcionalidades" style="background: rgba(5,13,14,0.60); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);" aria-labelledby="features-title">
+        <div class="container">
+
+          <div class="section__header" style="max-width:40rem; text-align:center; margin-inline:auto;">
+            <h2 id="features-title" class="section__title">Desenvolvido para o Poder</h2>
+            <p class="section__sub" style="font-size: var(--text-lg);">
+              Experimenta a próxima geração de licenciamento de software através da nossa rede cloud distribuída.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6">
+
+            <div class="feature-card">
+              <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">shield_locked</span>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title">Núcleo Encriptado</h3>
+                <p class="feature-card__desc">
+                  Encriptação AES-256 de grau militar para todas as chaves de licença e protocolos de transmissão.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">language</span>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title">CDN Global</h3>
+                <p class="feature-card__desc">
+                  Downloads ultra-rápidos a partir da nossa rede de nós de borda distribuída globalmente.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">flash_on</span>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title">Entrega Instantânea</h3>
+                <p class="feature-card__desc">
+                  Entrega em menos de 1 segundo. Acede às tuas credenciais de software imediatamente após confirmação.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">devices</span>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title">Bloqueio HWID</h3>
+                <p class="feature-card__desc">
+                  Vínculo da licença ao hardware do dispositivo — Windows e Android. Zero possibilidade de partilha indevida.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">block</span>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title">Banimento Remoto</h3>
+                <p class="feature-card__desc">
+                  Capacidade de banir utilizadores ou chaves específicas em tempo real a partir do painel de administração.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">verified</span>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title">Anti-Adulteração</h3>
+                <p class="feature-card__desc">
+                  O servidor verifica a integridade do executável antes de libertar a chave. Impossível de crack.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CTA SECTION ────────────────────────────────── -->
+      <section class="section" aria-labelledby="cta-title">
+        <div class="container text-center">
+          <div style="max-width:36rem; margin-inline:auto;">
+            <h2 id="cta-title" class="section__title" style="margin-bottom:var(--space-4);">Pronto para Começar?</h2>
+            <p class="section__sub" style="margin-bottom:var(--space-8); font-size: var(--text-lg);">
+              Junta-te a milhares de utilizadores que confiam no Void para proteger o seu software.
+            </p>
+            <div class="flex gap-4 justify-center flex-wrap">
+              <a href="Pages/catalogue.html" class="btn btn-primary btn-lg btn-glow">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                Explorar Produtos
+              </a>
+              <a href="Pages/login.html" class="btn btn-ghost btn-lg">
+                <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+                Criar Conta
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── FOOTER (mounted by Footer.js) ─────────────────── -->
+    <footer id="void-footer"></footer>
+  </div>
+
+  <!-- ── COMPONENT SCRIPTS ─────────────────────────────── -->
+  <script src="scripts/components/Header.js"></script>
+  <script src="scripts/components/Footer.js"></script>
+  <script src="scripts/components/ProductCard.js"></script>
+  <script src="scripts/components/StatCard.js"></script>
+  <script src="scripts/components/Sidebar.js"></script>
+  <script src="scripts/components/Modal.js"></script>
+  <script src="scripts/components/Toast.js"></script>
+  <script src="scripts/components/Checkout.js"></script>
+  <script src="scripts/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void Admin | Acesso Restrito</title>
+  <meta name="description" content="Painel de administração Void — acesso restrito.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/reset.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+
+  <style>
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(248,113,113,0.06) 0%, transparent 65%),
+        var(--bg-gradient);
+    }
+
+    .admin-login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+
+    .admin-login-card {
+      background: rgba(8, 20, 22, 0.92);
+      border: 1px solid rgba(248, 113, 113, 0.12);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-10);
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6), 0 0 40px rgba(248,113,113,0.04);
+      backdrop-filter: var(--glass-blur);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .admin-login-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(248,113,113,0.60), rgba(251,146,60,0.40), transparent);
+    }
+
+    .input:focus {
+      border-color: rgba(248, 113, 113, 0.40) !important;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.08), 0 0 14px rgba(248, 113, 113, 0.12) !important;
+    }
+  </style>
+</head>
+<body data-page="admin-login">
+
+  <div class="admin-login-page">
+    <div class="admin-login-card">
+
+      <!-- Logo + Badge -->
+      <div class="flex flex-col items-center gap-4" style="margin-bottom:var(--space-8);">
+        <div style="width:3.5rem; height:3.5rem; background: rgba(248,113,113,0.10); border: 1px solid rgba(248,113,113,0.25); border-radius:var(--radius-xl); display:flex; align-items:center; justify-content:center; box-shadow: 0 0 20px rgba(248,113,113,0.15);">
+          <span class="material-symbols-outlined" style="font-size:1.75rem; color:var(--color-danger);">admin_panel_settings</span>
+        </div>
+        <div class="text-center">
+          <h1 style="font-size:var(--text-2xl); font-weight:900; letter-spacing:-0.03em;">Void Admin</h1>
+          <div class="admin-badge" style="margin: var(--space-2) auto 0;">
+            <span class="material-symbols-outlined" style="font-size:0.75rem;">lock</span>
+            Acesso Restrito
+          </div>
+        </div>
+      </div>
+
+      <!-- Security notice -->
+      <div style="background:rgba(248,113,113,0.06); border:1px solid rgba(248,113,113,0.12); border-radius:var(--radius-md); padding:var(--space-4); margin-bottom:var(--space-6); display:flex; gap:var(--space-3); align-items:flex-start;">
+        <span class="material-symbols-outlined" style="color:var(--color-danger); font-size:1rem; margin-top:1px; flex-shrink:0;">warning</span>
+        <p style="font-size:var(--text-xs); color:var(--color-text-muted); line-height:1.6;">
+          Esta área é exclusivamente para administradores autorizados. Tentativas de acesso não autorizado são registadas e monitorizadas.
+        </p>
+      </div>
+
+      <form id="admin-login-form" novalidate>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="admin-email">E-mail Admin</label>
+            <div class="input-group">
+              <span class="material-symbols-outlined" aria-hidden="true">alternate_email</span>
+              <input class="input" id="admin-email" type="email" placeholder="admin@void.gg" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admin-password">Password</label>
+            <div class="input-group" style="position:relative;">
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+              <input class="input" id="admin-password" type="password" placeholder="Password de administrador" autocomplete="current-password" required style="padding-right:2.8rem;">
+              <button type="button" id="pwd-toggle" style="position:absolute; right:var(--space-3); background:none; border:none; color:var(--color-text-dim); cursor:pointer; display:flex; align-items:center; transition:var(--transition-fast);" aria-label="Mostrar/ocultar password">
+                <span class="material-symbols-outlined" style="font-size:1rem;">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admin-2fa">Código de Verificação (2FA)</label>
+            <div class="input-group">
+              <span class="material-symbols-outlined" aria-hidden="true">security</span>
+              <input class="input" id="admin-2fa" type="text" placeholder="000000" inputmode="numeric" maxlength="6" style="letter-spacing:0.3em; font-family:var(--font-mono);">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-full" style="padding:var(--space-4); font-size:var(--text-base); margin-top:var(--space-2); background:linear-gradient(135deg,rgba(248,113,113,0.18),rgba(251,146,60,0.12)); color:var(--color-danger); border:1px solid rgba(248,113,113,0.28); border-radius:var(--radius-lg); font-weight:800;">
+            <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+            Aceder ao Painel Admin
+          </button>
+        </div>
+
+      </form>
+
+      <div style="margin-top:var(--space-6); padding-top:var(--space-6); border-top:1px solid rgba(248,113,113,0.08); text-align:center;">
+        <a href="../../index.html" style="font-size:var(--text-xs); color:var(--color-text-dim); display:inline-flex; align-items:center; gap:var(--space-2);">
+          <span class="material-symbols-outlined" style="font-size:0.9rem;">arrow_back</span>
+          Voltar ao site público
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../../scripts/components/Toast.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Password toggle
+      const pwdInput = document.getElementById('admin-password');
+      document.getElementById('pwd-toggle').addEventListener('click', btn => {
+        const icon = btn.currentTarget.querySelector('.material-symbols-outlined');
+        if (pwdInput.type === 'password') {
+          pwdInput.type = 'text'; icon.textContent = 'visibility_off';
+        } else {
+          pwdInput.type = 'password'; icon.textContent = 'visibility';
+        }
+      });
+
+      // 2FA auto-format: digits only
+      document.getElementById('admin-2fa').addEventListener('input', e => {
+        e.target.value = e.target.value.replace(/\D/g, '');
+      });
+
+      // Form submit
+      document.getElementById('admin-login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('admin-email').value;
+        const pwd   = document.getElementById('admin-password').value;
+        if (!email || !pwd) {
+          Toast.show('Preenche todos os campos obrigatórios.', 'error');
+          return;
+        }
+        Toast.show('A verificar credenciais…', 'info');
+        setTimeout(() => {
+          window.location.href = 'admin.html';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

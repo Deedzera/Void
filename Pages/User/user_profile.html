@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void | Perfil</title>
+  <meta name="description" content="Gere o teu perfil e segurança no Void.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/reset.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+
+  <link rel="stylesheet" href="../../styles/pages/user_profile.css">
+</head>
+<body data-page="user-profile">
+
+<div class="page-wrapper--app">
+
+  <!-- ── SIDEBAR ───────────────────────────────────────────── -->
+  <aside id="void-sidebar" role="navigation" aria-label="Navegação do Dashboard"></aside>
+
+  <!-- ── MAIN ─────────────────────────────────────────────── -->
+  <div class="page-main">
+
+    <!-- Top bar -->
+    <header class="prof-topbar" role="banner">
+      <div class="prof-topbar__title">
+        <span class="material-symbols-outlined" style="color:var(--color-primary); font-size:1.3rem;">person</span>
+        O Teu Perfil
+      </div>
+      <div class="prof-topbar__actions">
+        <button class="btn btn-primary btn-sm" id="btn-save-profile"
+                aria-label="Guardar alterações de perfil">
+          <span class="material-symbols-outlined" style="font-size:1rem;">save</span>
+          Guardar
+        </button>
+        <div class="divider" style="height:2rem; width:1px;"></div>
+        <button class="btn btn-sm btn-logout" id="btn-logout"
+                aria-label="Terminar sessão">
+          <span class="material-symbols-outlined" style="font-size:1rem;">logout</span>
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="page-content" id="main-content">
+
+      <div class="prof-grid">
+
+        <!-- ── Left column ──────────────────────────────── -->
+        <div class="prof-main">
+
+          <!-- Account details card -->
+          <section class="prof-card" aria-labelledby="section-account">
+            <h2 class="prof-card__title" id="section-account">
+              <span class="material-symbols-outlined">manage_accounts</span>
+              Dados da Conta
+            </h2>
+
+            <!-- Avatar -->
+            <div class="prof-avatar-zone">
+              <div class="prof-avatar-wrap">
+                <img class="prof-avatar" id="profile-avatar"
+                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI3I2VnzO4keELxvnIzYZZsOJBn-ADJLXoE2BRX9ZHI58lDmPaMXAiljWdNOMtEh8OyYiTcE153LvL4b-bExK2ZXXGRM3kXDscv75PfH0FXpkYUICuW4S7_6RuQ3vSQ8wq6QxDUwwO19LLxm46PYI370DtCYuHkjKxMhM8lNHp9xJkkWdFSKWHhlFp9-bJ1N6hqi87ZMijXPkAWdrgiCS_X8eXKvIClHPVVWvVjjfpsheIyjZpJ2DQHHkMIAVAZWHkR1uCvmWRgds"
+                     alt="Foto de perfil">
+                <button class="prof-avatar-edit" id="btn-edit-avatar"
+                        aria-label="Alterar foto de perfil" title="Alterar foto">
+                  <span class="material-symbols-outlined">photo_camera</span>
+                </button>
+              </div>
+              <div class="prof-avatar-info">
+                <h2 id="profile-display-name">Alex Rivers</h2>
+                <p id="profile-email-display">alex.rivers@void-gg.com</p>
+              </div>
+            </div>
+
+            <!-- Fields -->
+            <div class="grid grid-cols-2 gap-6">
+              <div class="form-group">
+                <label class="form-label" for="input-username">Nome de Utilizador</label>
+                <input type="text" id="input-username" class="input"
+                       value="Alex Rivers" autocomplete="username"
+                       aria-describedby="username-hint">
+                <p id="username-hint" class="text-xs text-muted mt-1">
+                  Visível noutros utilizadores
+                </p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="input-email">Email</label>
+                <input type="email" id="input-email" class="input"
+                       value="alex.rivers@void-gg.com"
+                       disabled aria-readonly="true"
+                       title="O email não pode ser alterado directamente. Contacta o suporte.">
+                <p class="text-xs text-muted mt-1">Contacta o suporte para alterar</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Password card -->
+          <section class="prof-card" aria-labelledby="section-password">
+            <h2 class="prof-card__title" id="section-password">
+              <span class="material-symbols-outlined">lock</span>
+              Alterar Password
+            </h2>
+
+            <div class="flex flex-col gap-5">
+              <div class="form-group">
+                <label class="form-label" for="input-pwd-current">Password Atual</label>
+                <div class="input-group">
+                  <span class="material-symbols-outlined">key</span>
+                  <input type="password" id="input-pwd-current" class="input"
+                         placeholder="Introduz a password atual"
+                         autocomplete="current-password">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-pwd-new">Nova Password</label>
+                <div class="input-group">
+                  <span class="material-symbols-outlined">lock_open</span>
+                  <input type="password" id="input-pwd-new" class="input"
+                         placeholder="Mínimo 8 caracteres"
+                         autocomplete="new-password">
+                  <button type="button" class="btn btn-icon btn-sm"
+                          id="btn-toggle-pwd"
+                          style="background:transparent;border:none;color:var(--color-text-muted);"
+                          aria-label="Mostrar/ocultar password">
+                    <span class="material-symbols-outlined" id="pwd-eye-icon">visibility_off</span>
+                  </button>
+                </div>
+                <div class="pwd-strength-bar">
+                  <div class="pwd-strength-fill" id="pwd-strength-fill"></div>
+                </div>
+                <p class="pwd-strength-label" id="pwd-strength-label">Introduz a nova password</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-pwd-confirm">Confirmar Nova Password</label>
+                <div class="input-group">
+                  <span class="material-symbols-outlined">check_circle</span>
+                  <input type="password" id="input-pwd-confirm" class="input"
+                         placeholder="Repete a nova password"
+                         autocomplete="new-password">
+                </div>
+              </div>
+
+              <div>
+                <button class="btn btn-secondary" id="btn-change-password">
+                  <span class="material-symbols-outlined" style="font-size:1rem;">lock_reset</span>
+                  Actualizar Password
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ── Right column ─────────────────────────────── -->
+        <div class="prof-side">
+
+          <!-- Quick info -->
+          <section class="prof-card" aria-labelledby="section-account-info">
+            <h3 class="prof-card__title" id="section-account-info">
+              <span class="material-symbols-outlined">info</span>
+              Informação da Conta
+            </h3>
+            <div>
+              <div class="prof-info-row">
+                <span class="prof-info-label">Membro desde</span>
+                <span class="prof-info-val">Jan 2025</span>
+              </div>
+              <div class="prof-info-row">
+                <span class="prof-info-label">Plano Atual</span>
+                <span class="prof-info-val" style="color:var(--color-primary);">Empresa</span>
+              </div>
+              <div class="prof-info-row">
+                <span class="prof-info-label">Licenças Ativas</span>
+                <span class="prof-info-val">2 / 4</span>
+              </div>
+              <div class="prof-info-row">
+                <span class="prof-info-label">Último Login</span>
+                <span class="prof-info-val">há 2 horas</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- session card -->
+          <section class="prof-card" aria-labelledby="section-sessions">
+            <h3 class="prof-card__title" id="section-sessions">
+              <span class="material-symbols-outlined">devices</span>
+              Sessões Ativas
+            </h3>
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-3 p-2 rounded-md"
+                   style="background:rgba(0,229,255,0.04); border-radius:var(--radius-md);">
+                <span class="material-symbols-outlined" style="color:var(--color-primary);">desktop_windows</span>
+                <div style="flex:1; min-width:0;">
+                  <p class="text-sm font-bold text-text">Windows PC</p>
+                  <p class="text-xs text-dim">Lisboa · Sessão atual</p>
+                </div>
+                <span class="badge badge-success" style="font-size:0.6rem;">Online</span>
+              </div>
+              <div class="flex items-center gap-3 p-2 rounded-md"
+                   style="border-radius:var(--radius-md);">
+                <span class="material-symbols-outlined text-muted">smartphone</span>
+                <div style="flex:1; min-width:0;">
+                  <p class="text-sm font-bold text-text">iPhone 15 Pro</p>
+                  <p class="text-xs text-dim">Porto · há 1 dia</p>
+                </div>
+                <button class="btn btn-ghost btn-sm"
+                        style="font-size:0.65rem; padding:2px 8px;"
+                        aria-label="Encerrar sessão neste dispositivo">
+                  Encerrar
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Danger zone -->
+          <section class="prof-card prof-card--danger" aria-labelledby="section-danger">
+            <h3 class="prof-card__title" id="section-danger">
+              <span class="material-symbols-outlined">warning</span>
+              Zona de Perigo
+            </h3>
+            <p class="text-sm text-muted mb-4">
+              Estas acções são permanentes e não podem ser revertidas.
+            </p>
+            <div class="flex flex-col gap-3">
+              <button class="btn btn-ghost btn-full btn-sm" id="btn-logout-all"
+                      style="border-color:rgba(248,113,113,0.2); color:var(--color-danger);"
+                      aria-label="Encerrar todas as sessões">
+                <span class="material-symbols-outlined" style="font-size:1rem;">logout</span>
+                Terminar Todas as Sessões
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+      </div><!-- end prof-grid -->
+
+    </main>
+  </div>
+</div>
+
+<!-- ── COMPONENT SCRIPTS ─────────────────────────────────── -->
+<script src="../../scripts/components/Sidebar.js"></script>
+<script src="../../scripts/components/Modal.js"></script>
+<script src="../../scripts/components/Toast.js"></script>
+<script src="../../scripts/app.js"></script>
+
+<script src="../../scripts/pages/UserProfile.js"></script>
+
+</body>
+</html>
